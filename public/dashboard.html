@@ -1,0 +1,26 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deploy Studio AI</title><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head>
+<body><nav><b>Deploy Studio AI</b><a href="#home">🏠 Dashboard</a><a href="#projects">📁 Proyek</a><a href="#deploys">🚀 Deployment</a><a href="#settings">⚙️ Setelan</a></nav>
+<main>
+<section id="home" class="bento">
+<div class="card wide"><h1>Selamat datang</h1><p id="account">Memeriksa koneksi Vercel…</p></div>
+<div class="card"><p>Total proyek</p><strong id="nP">–</strong></div>
+<div class="card"><p>Deployment berhasil</p><strong id="nOk">–</strong></div>
+<div class="card"><p>Deployment gagal</p><strong id="nErr">–</strong></div>
+<div class="card"><p>Penyimpanan browser</p><strong id="store">–</strong></div>
+<div class="card wide"><h2>Aktivitas 7 hari</h2><div id="chart"></div></div>
+<div class="card wide"><h2>Proyek terbaru</h2><div id="recent"></div></div>
+</section>
+<section id="projects">
+<label class="card drop" id="drop">Seret ZIP, HTML, CSS, atau JS ke sini, atau ketuk untuk memilih<input type="file" id="pick" multiple hidden></label>
+<input id="search" placeholder="Cari proyek" aria-label="Cari proyek"><div id="list" class="bento"></div>
+<div class="card" id="pv" hidden><button class="btn" onclick="pv.hidden=true">Tutup pratinjau</button><iframe id="frame" sandbox="allow-scripts" title="Pratinjau"></iframe></div>
+</section>
+<section id="deploys">
+<div class="card"><h2>Terminal</h2><p id="status" aria-live="polite">Belum ada deployment dipilih.</p><progress id="bar" max="100" value="0"></progress><pre id="log"></pre><div id="result"></div><button class="btn" id="copy">Salin log</button> <button class="btn" id="cancel" hidden>Batalkan</button></div>
+<div class="card"><h2>Riwayat</h2><button class="btn" id="reload">Muat ulang</button><div id="history"></div></div>
+</section>
+<section id="settings"><div class="card"><h2>Setelan</h2><p id="conn"></p>
+<label>Target default <select id="target"><option value="preview">Preview</option><option value="production">Production</option></select></label>
+<p><button class="btn" id="theme">Ganti tema</button> <button class="btn" id="logout">Logout</button></p>
+<p>Token dan Client Secret hanya ada di server. Cabut akses lewat Vercel › Integrations.</p></div></section>
+</main><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script src="js/app.js"></script><script src="js/projects.js"></script><script src="js/deployment.js"></script></body></html>
